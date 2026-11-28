@@ -1,0 +1,16 @@
+# Private settings
+.env
+.streamlit/secrets.toml
+
+# Virtual environment and Python cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Generated local vector database
+chroma_db/
+
+# Editor and OS artifacts
+.vscode/
+.DS_Store
