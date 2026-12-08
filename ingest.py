@@ -51,7 +51,9 @@ vector_store = Chroma.from_documents(
     )
 
 
-
+print(f"Loaded {len(documents)} health topics.")
+print(f"Created {len(chunks)} chunks.")
+print("Knowledge Base created successfully!")
 
 
 
