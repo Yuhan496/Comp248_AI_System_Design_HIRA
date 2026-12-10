@@ -22,5 +22,5 @@ class ResearchState(TypedDict, total=False):
     original_question: str
     clarification: str
     awaiting_clarification: bool
-
+    topic: str                  # short search topic from the router
     
