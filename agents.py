@@ -85,6 +85,7 @@ def router_agent(state):
             return {"route_type": "SAFETY", "reply": safety, "next_task": "end",
                     "awaiting_clarification": False}
         return {"route_type": "RESEARCH", "source": source, "question": full_question,
+                 "topic": mask_pii(topic).strip(),
                 "next_task": "search", "stage": "PLANNED", "attempts": 0,
                 "feedback": "", "awaiting_clarification": False}
 
@@ -114,7 +115,7 @@ def search_agent(state):
             errors.append("MedlinePlus search failed")
     if state["source"] in ("PUBMED", "BOTH"):
         try:
-            documents.extend(pubmed_retriever(question))
+            documents.extend(pubmed_retriever(state.get("topic") or question))
         except Exception:
             errors.append("PubMed search failed")
 
