@@ -1,6 +1,5 @@
 import hashlib
 from bs4 import BeautifulSoup
-from langchain_community.document_loaders import UnstructuredXMLLoader
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -8,11 +7,9 @@ from langchain_chroma import Chroma
 
 
 # document loader 
-loader = UnstructuredXMLLoader("medlineplus.xml", xml_keep_tags = True)
-xml_document = loader.load()[0]
+with open("data/medlineplus.xml", encoding="utf-8") as f:
+    soup = BeautifulSoup(f, "xml")
 
-# document seperation based on topics
-soup = BeautifulSoup(xml_document.page_content, "xml")
 documents = []
 
 for topic in soup.find_all("health-topic", language="English"):
