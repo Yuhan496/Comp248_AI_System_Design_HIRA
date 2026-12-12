@@ -49,6 +49,9 @@ class ResearchAssistantUI:
             st.session_state.pending_question = question
             answer = "HIRA couldn't complete that request. Check Groq/Ollama and your retrieval sources, then try again."
 
+        if result.get("utility") is not None and result.get("route_type") == "RESEARCH":
+            answer += f"\n\n**Quality Score: {result['utility']:.1f}/100**"
+
         st.session_state.chat_log.append({"role": "assistant", "content": answer})
         with st.chat_message("assistant"):
             st.markdown(answer)
